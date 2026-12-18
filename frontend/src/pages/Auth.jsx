@@ -72,7 +72,7 @@ const Auth = () => {
           {!isLogin && (
             <div>
               <label className="block text-sm font-medium text-[#7A1C1C] mb-1">
-                Full Name
+                 Name
               </label>
               <div className="relative">
                 <User className="w-4 h-4 text-orange-500 absolute left-3 top-3" />
