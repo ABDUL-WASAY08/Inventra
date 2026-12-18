@@ -20,7 +20,9 @@ export const AuthProvider = ({ children }) => {
         setUser(data.user);
       } catch (error) {
         if (error.name !== "AbortError") {
-          setToken(null);
+          if (error.status === 401) {
+            setToken(null);
+          }
           setUser(null);
         }
       } finally {

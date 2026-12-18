@@ -42,7 +42,9 @@ const request = async (path, options = {}) => {
     if (response.status === 401 && authenticated) {
       setToken(null);
     }
-    throw new Error(data.message || `Request failed (${response.status})`);
+    const error = new Error(data.message || `Request failed (${response.status})`);
+    error.status = response.status;
+    throw error;
   }
 
   return data;
