@@ -4,6 +4,7 @@ import { api } from "../lib/api";
 import {
   Plus,
   Minus,
+  Pencil,
   Trash2,
   AlertTriangle,
   PackageCheck,
@@ -11,6 +12,8 @@ import {
   RefreshCw,
   Search,
   AlertCircle,
+  Check,
+  X,
 } from "lucide-react";
 
 const DEFAULT_THRESHOLD = 10;
@@ -25,6 +28,8 @@ const Dashboard = () => {
   const [search, setSearch] = useState("");
   const [newName, setNewName] = useState("");
   const [newQty, setNewQty] = useState("");
+  const [editingId, setEditingId] = useState(null);
+  const [editingName, setEditingName] = useState("");
 
   const loadItems = useCallback(
     async ({ silent = false, signal } = {}) => {
@@ -121,6 +126,33 @@ const Dashboard = () => {
       const data = await api.updateItem(id, { delta });
       setItems((current) => current.map((item) => (item.id === id ? data.item : item)));
     }, "Stock updated");
+  };
+
+  const startEditing = (item) => {
+    setEditingId(item.id);
+    setEditingName(item.name);
+    setError("");
+  };
+
+  const cancelEditing = () => {
+    setEditingId(null);
+    setEditingName("");
+  };
+
+  const saveItemName = (id) => {
+    const name = editingName.trim();
+
+    if (!name) {
+      setError("Item name cannot be empty");
+      return;
+    }
+
+    runAction(async () => {
+      const data = await api.updateItem(id, { name });
+      setItems((current) => current.map((item) => (item.id === id ? data.item : item)));
+      setEditingId(null);
+      setEditingName("");
+    }, "Item renamed successfully");
   };
 
   const deleteItem = (id) => {
@@ -291,7 +323,27 @@ const Dashboard = () => {
                     const isLowStock = item.quantity < threshold;
                     return (
                       <tr key={item.id} className="hover:bg-orange-50/40 transition">
-                        <td className="py-4 px-6 font-medium text-gray-800">{item.name}</td>
+                        <td className="py-4 px-6 font-medium text-gray-800">
+                          {editingId === item.id ? (
+                            <input
+                              type="text"
+                              value={editingName}
+                              maxLength={120}
+                              autoFocus
+                              onChange={(event) => setEditingName(event.target.value)}
+                              onKeyDown={(event) => {
+                                if (event.key === "Enter") {
+                                  saveItemName(item.id);
+                                } else if (event.key === "Escape") {
+                                  cancelEditing();
+                                }
+                              }}
+                              className="w-full max-w-xs px-3 py-1.5 border border-orange-400 rounded-md focus:outline-none focus:ring-2 focus:ring-orange-500"
+                            />
+                          ) : (
+                            item.name
+                          )}
+                        </td>
                         <td className="py-4 px-6 text-center">
                           <div className="inline-flex items-center gap-3">
                             <button
@@ -326,14 +378,45 @@ const Dashboard = () => {
                           )}
                         </td>
                         <td className="py-4 px-6 text-right">
-                          <button
-                            onClick={() => deleteItem(item.id)}
-                            disabled={saving}
-                            className="p-2 text-[#7A1C1C] hover:bg-red-50 hover:text-red-600 disabled:opacity-50 rounded-lg transition"
-                            title="Delete Item"
-                          >
-                            <Trash2 className="w-4 h-4" />
-                          </button>
+                          {editingId === item.id ? (
+                            <div className="inline-flex items-center gap-1">
+                              <button
+                                onClick={() => saveItemName(item.id)}
+                                disabled={saving}
+                                className="p-2 text-green-700 hover:bg-green-50 disabled:opacity-50 rounded-lg transition"
+                                title="Save Name"
+                              >
+                                <Check className="w-4 h-4" />
+                              </button>
+                              <button
+                                onClick={cancelEditing}
+                                disabled={saving}
+                                className="p-2 text-gray-600 hover:bg-gray-100 disabled:opacity-50 rounded-lg transition"
+                                title="Cancel Editing"
+                              >
+                                <X className="w-4 h-4" />
+                              </button>
+                            </div>
+                          ) : (
+                            <div className="inline-flex items-center gap-1">
+                              <button
+                                onClick={() => startEditing(item)}
+                                disabled={saving}
+                                className="p-2 text-[#7A1C1C] hover:bg-orange-50 disabled:opacity-50 rounded-lg transition"
+                                title="Rename Item"
+                              >
+                                <Pencil className="w-4 h-4" />
+                              </button>
+                              <button
+                                onClick={() => deleteItem(item.id)}
+                                disabled={saving}
+                                className="p-2 text-[#7A1C1C] hover:bg-red-50 hover:text-red-600 disabled:opacity-50 rounded-lg transition"
+                                title="Delete Item"
+                              >
+                                <Trash2 className="w-4 h-4" />
+                              </button>
+                            </div>
+                          )}
                         </td>
                       </tr>
                     );
