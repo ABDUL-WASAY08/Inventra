@@ -29,9 +29,13 @@ const Splash = () => {
       <div className="w-56 h-1.5 bg-white/20 rounded-full overflow-hidden mt-8">
         <div className="h-full bg-orange-400 w-2/3 animate-pulse rounded-full" />
       </div>
+      <p className="mt-3 text-xs text-orange-100/80">
+        {user ? "Opening your dashboard..." : "Loading login page..."}
+      </p>
       <button
+        type="button"
         onClick={() => navigate(user ? "/dashboard" : "/auth", { replace: true })}
-        className="mt-6 text-xs text-orange-200 underline hover:text-white transition"
+        className="mt-4 text-xs text-orange-200 underline hover:text-white transition cursor-pointer"
       >
         {user ? "Go to Dashboard" : "Skip to Login"}
       </button>
