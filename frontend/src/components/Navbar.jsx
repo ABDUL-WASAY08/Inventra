@@ -70,15 +70,22 @@ const Navbar = () => {
             </Link>
 
             <div
+              title="Checks API health every 30 seconds"
               className={`hidden sm:flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-white/10 text-xs font-medium border ${
                 apiStatus === "ok"
                   ? "text-orange-100 border-orange-400/30"
+                  : apiStatus === "checking"
+                  ? "text-yellow-100 border-yellow-300/40"
                   : "text-red-200 border-red-300/40"
               }`}
             >
               <Activity
                 className={`w-3.5 h-3.5 ${
-                  apiStatus === "ok" ? "text-orange-400 animate-pulse" : "text-red-300"
+                  apiStatus === "ok"
+                    ? "text-orange-400 animate-pulse"
+                    : apiStatus === "checking"
+                    ? "text-yellow-300 animate-pulse"
+                    : "text-red-300"
                 }`}
               />
               API Health: {apiStatus === "checking" ? "Checking..." : apiStatus.toUpperCase()}
@@ -92,8 +99,9 @@ const Navbar = () => {
             )}
 
             <button
+              type="button"
               onClick={handleLogout}
-              className="flex items-center gap-1.5 px-3 py-2 rounded-md text-sm font-medium bg-white text-[#7A1C1C] hover:bg-orange-50 transition"
+              className="flex items-center gap-1.5 px-3 py-2 rounded-md text-sm font-medium bg-white text-[#7A1C1C] hover:bg-orange-50 transition cursor-pointer"
             >
               <LogOut className="w-4 h-4" />
               Logout
