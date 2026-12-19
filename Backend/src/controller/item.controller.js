@@ -41,7 +41,11 @@ export const listItems = asyncHandler(async (req, res) => {
 export const createItem = asyncHandler(async (req, res) => {
   const name = requireString(req.body?.name, "Item name", { max: 120 });
   const category = requireString(req.body?.category, "Category", { max: 80 });
-  const quantity = parseQuantity(req.body?.quantity ?? 0);
+  const rawQuantity = req.body?.quantity;
+  const quantity =
+    rawQuantity === "" || rawQuantity === undefined || rawQuantity === null
+      ? 0
+      : parseQuantity(rawQuantity);
 
   const item = await Item.create({
     name,

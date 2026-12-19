@@ -12,7 +12,7 @@ const start = async () => {
       console.log(`Inventtra API listening on http://localhost:${config.port}`);
     });
   } catch (error) {
-    console.error("Unable to start Inventtra API", error);
+    console.error(`Unable to start Inventtra API: ${error?.message || error}`);
     process.exit(1);
   }
 };

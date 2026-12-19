@@ -21,7 +21,12 @@ export const connectDB = async () => {
     console.log(`MongoDB connected: ${connection.connection.host}`);
     return connection;
   } catch (error) {
-    console.error(`MongoDB connection failed: ${error.message}`);
+    const message = error?.message || String(error);
+    const hint = /whitelist|ReplicaSetNoPrimary|Could not connect to any servers/i.test(message)
+      ? "Check MongoDB Atlas Network Access (IP whitelist), cluster status, and that your DNS/network can resolve the SRV host."
+      : "Check MONGODB_URI, database user credentials, and network access.";
+    console.error(`MongoDB connection failed: ${message}`);
+    console.error(`Hint: ${hint}`);
     throw error;
   }
 };

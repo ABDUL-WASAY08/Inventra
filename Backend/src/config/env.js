@@ -12,8 +12,11 @@ if (fs.existsSync(backendEnvPath)) {
   dotenv.config();
 }
 
-const required = ["MONGODB_URI", "JWT_SECRET"];
-const missing = required.filter((key) => !process.env[key]);
+const mongoUri = (process.env.MONGODB_URI || process.env.MONGO_URI || "").trim();
+const jwtSecret = (process.env.JWT_SECRET || "").trim();
+const missing = [];
+if (!mongoUri) missing.push("MONGODB_URI");
+if (!jwtSecret) missing.push("JWT_SECRET");
 
 if (missing.length > 0) {
   throw new Error(
@@ -21,7 +24,6 @@ if (missing.length > 0) {
   );
 }
 
-const mongoUri = process.env.MONGODB_URI.trim();
 const mongoHostMatch = mongoUri.match(/^(?:mongodb(?:\+srv)?:\/\/)(?:[^@]*@)?([^/?]+)/);
 const mongoHost = mongoHostMatch?.[1] || "";
 
@@ -35,7 +37,7 @@ export const config = {
   port: Number(process.env.PORT) || 8000,
   mongoUri,
   dbName: process.env.DB_NAME || "inventtra",
-  jwtSecret: process.env.JWT_SECRET,
+  jwtSecret,
   jwtExpiresIn: process.env.JWT_EXPIRES_IN || "7d",
   corsOrigin: process.env.CORS_ORIGIN || "http://localhost:5173",
   dnsServers: (process.env.DNS_SERVERS || "")
@@ -44,6 +46,6 @@ export const config = {
     .filter(Boolean),
   lowStockThreshold: Number(process.env.LOW_STOCK_THRESHOLD) || 10,
   adminName: process.env.ADMIN_NAME || "Inventra Admin",
-  adminEmail: process.env.ADMIN_EMAIL || "admin@inventra.com",
+  adminEmail: process.env.ADMIN_EMAIL || "admin@inventtra.com",
   adminPassword: process.env.ADMIN_PASSWORD || "password123",
 };
