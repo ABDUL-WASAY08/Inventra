@@ -15,8 +15,8 @@ const Splash = () => {
   }, [navigate, user]);
 
   return (
-    <div className="min-h-screen bg-[#7A1C1C] flex flex-col items-center justify-center text-white px-4">
-      <div className="bg-orange-500 p-5 rounded-2xl shadow-2xl mb-6 animate-bounce">
+    <div className="min-h-screen bg-inventra-maroon flex flex-col items-center justify-center text-white px-4">
+      <div className="bg-inventra-orange p-5 rounded-2xl shadow-2xl mb-6">
         <Package className="w-16 h-16 text-white" />
       </div>
       <h1 className="text-4xl sm:text-5xl font-extrabold tracking-wider">

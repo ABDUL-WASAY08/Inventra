@@ -13,6 +13,7 @@ router.use(protect);
 router.get("/", listItems);
 router.post("/", createItem);
 router.patch("/:id", updateItem);
+router.patch("/:id/stock", updateItem);
 router.delete("/:id", deleteItem);
 
 export default router;

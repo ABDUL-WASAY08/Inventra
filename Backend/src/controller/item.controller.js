@@ -6,6 +6,7 @@ import { escapeRegex, parseDelta, parseQuantity, requireString } from "../utils/
 const formatItem = (item) => ({
   id: item._id.toString(),
   name: item.name,
+  category: item.category,
   quantity: item.quantity,
   createdAt: item.createdAt,
   updatedAt: item.updatedAt,
@@ -16,7 +17,8 @@ export const listItems = asyncHandler(async (req, res) => {
   const search = String(req.query?.search || "").trim();
 
   if (search) {
-    filter.name = { $regex: escapeRegex(search), $options: "i" };
+    const expression = { $regex: escapeRegex(search), $options: "i" };
+    filter.$or = [{ name: expression }, { category: expression }];
   }
 
   const documents = await Item.find(filter).sort({ createdAt: -1 });
@@ -38,10 +40,12 @@ export const listItems = asyncHandler(async (req, res) => {
 
 export const createItem = asyncHandler(async (req, res) => {
   const name = requireString(req.body?.name, "Item name", { max: 120 });
+  const category = requireString(req.body?.category, "Category", { max: 80 });
   const quantity = parseQuantity(req.body?.quantity ?? 0);
 
   const item = await Item.create({
     name,
+    category,
     quantity,
     createdBy: req.user._id,
   });
@@ -62,6 +66,9 @@ export const updateItem = asyncHandler(async (req, res) => {
 
   if (req.body?.name !== undefined) {
     item.name = requireString(req.body.name, "Item name", { max: 120 });
+  }
+  if (req.body?.category !== undefined) {
+    item.category = requireString(req.body.category, "Category", { max: 80 });
   }
 
   if (req.body?.delta !== undefined) {

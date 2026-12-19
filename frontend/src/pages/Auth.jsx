@@ -45,23 +45,30 @@ const Auth = () => {
   };
 
   return (
-    <div className="min-h-screen bg-orange-50/40 flex items-center justify-center p-4">
-      <div className="w-full max-w-md bg-white rounded-2xl shadow-xl overflow-hidden border border-orange-100">
-        <div className="bg-[#7A1C1C] p-6 text-center text-white border-b-4 border-orange-500">
-          <div className="inline-flex bg-orange-500 p-3 rounded-xl mb-3">
-            <Package className="w-8 h-8 text-white" />
+    <div className="min-h-screen bg-inventra-maroon flex items-center justify-center p-4">
+      <div className="w-full max-w-md bg-white rounded-2xl shadow-2xl overflow-hidden border border-orange-100 animate-in-pop">
+        <div className="h-1.5 bg-inventra-orange" />
+        <div className="p-8 pb-0 text-center">
+          <div className="flex items-center justify-center gap-3 mb-6">
+            <div className="w-11 h-11 rounded-xl bg-inventra-orange flex items-center justify-center shadow-md">
+              <Package className="w-6 h-6 text-white" />
+            </div>
+            <div className="text-left">
+              <div className="text-2xl font-extrabold tracking-tight text-[#6e0f06] leading-none">INVENT<span className="text-orange-500">RA</span></div>
+              <div className="text-xs text-slate-500 mt-1">Cloud-Native Warehouse Control</div>
+            </div>
           </div>
-          <h2 className="text-2xl font-bold tracking-wide">
+          <h2 className="text-lg font-bold text-slate-900">
             {isLogin ? "Welcome Back" : "Create Account"}
           </h2>
-          <p className="text-orange-100 text-sm mt-1">
+          <p className="text-xs text-slate-500 mt-1 mb-6">
             {isLogin
               ? "Sign in to manage Inventra warehouse stock"
               : "Register for inventory control access"}
           </p>
         </div>
 
-        <form onSubmit={handleSubmit} className="p-6 space-y-4">
+        <form onSubmit={handleSubmit} className="p-8 pt-4 space-y-4">
           {error && (
             <div className="flex items-center gap-2 bg-red-50 border border-red-200 text-red-700 text-sm rounded-lg px-3 py-2">
               <AlertCircle className="w-4 h-4 shrink-0" />
