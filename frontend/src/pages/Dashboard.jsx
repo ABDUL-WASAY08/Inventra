@@ -302,7 +302,7 @@ const Dashboard = () => {
                   <th className="py-3 px-6 font-semibold">Item Name</th>
                   <th className="py-3 px-6 font-semibold text-center">Quantity</th>
                   <th className="py-3 px-6 font-semibold text-center">Status</th>
-                  <th className="py-3 px-6 font-semibold text-right">Actions</th>
+                  <th className="py-3 px-6 font-semibold text-right">Action</th>
                 </tr>
               </thead>
               <tbody className="divide-y divide-gray-100 text-sm">
