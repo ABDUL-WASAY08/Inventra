@@ -8,6 +8,12 @@ const itemSchema = new mongoose.Schema(
       trim: true,
       maxlength: 120,
     },
+    category: {
+      type: String,
+      required: true,
+      trim: true,
+      maxlength: 80,
+    },
     quantity: {
       type: Number,
       required: true,

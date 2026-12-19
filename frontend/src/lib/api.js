@@ -59,5 +59,6 @@ export const api = {
     request(`/items${search ? `?search=${encodeURIComponent(search)}` : ""}`, options),
   createItem: (item) => request("/items", { method: "POST", body: item }),
   updateItem: (id, changes) => request(`/items/${id}`, { method: "PATCH", body: changes }),
+  updateStock: (id, changes) => request(`/items/${id}/stock`, { method: "PATCH", body: changes }),
   deleteItem: (id) => request(`/items/${id}`, { method: "DELETE" }),
 };
