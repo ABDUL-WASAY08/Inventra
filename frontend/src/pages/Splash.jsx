@@ -17,7 +17,7 @@ const Splash = () => {
   return (
     <div className="min-h-screen bg-inventra-maroon flex flex-col items-center justify-center text-white px-4">
       <div className="bg-inventra-orange p-5 rounded-2xl shadow-2xl mb-6">
-        <Package className="w-16 h-16 text-white" />
+        <Package className="w-16 h-16 text-black" />
       </div>
       <h1 className="text-4xl sm:text-5xl font-extrabold tracking-wider">
         INVENT<span className="text-orange-400">RA</span>
