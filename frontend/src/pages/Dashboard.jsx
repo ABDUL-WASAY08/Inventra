@@ -312,7 +312,7 @@ const Dashboard = () => {
                 <table className="w-full text-left border-collapse min-w-[760px]">
                   <thead><tr className="border-b border-slate-200 bg-slate-50/60 text-[11px] font-bold uppercase tracking-wider text-[#6e0f06]"><th className="py-3 px-5">Item Name</th><th className="py-3 px-4">Category</th><th className="py-3 px-4 text-center">Quantity</th><th className="py-3 px-4 text-center">Status</th><th className="py-3 px-5 text-right">Actions</th></tr></thead>
                   <tbody className="divide-y divide-slate-100 text-sm">
-                    {loading ? <tr><td colSpan="5" className="py-10 text-center text-slate-400">Loading inventory...</td></tr> :
+                    {loading ? <tr><td colSpan="5" className="py-10 text-center text-slate-400">Loading inventory</td></tr> :
                       filteredItems.map((item) => {
                         const status = statusFor(item, threshold);
                         return (
